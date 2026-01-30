@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bilişsel Beceriler Araştırması</title>
+    <style>
+        :root { --p-sari: #FFF9E3; --mavi: #54a0ff; --metin: #2f3542; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--p-sari); color: var(--metin); margin: 0; display: flex; justify-content: center; min-height: 100vh; padding: 20px; }
+        .container { background: white; width: 100%; max-width: 850px; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; }
+        .step { display: none; }
+        .active { display: block; }
+        .onam-metni { text-align: left; background: #fffcf0; padding: 20px; border: 1px solid #f1e4bc; border-radius: 10px; height: 300px; overflow-y: scroll; margin-bottom: 20px; font-size: 15px; line-height: 1.6; }
+        .stimulus { max-width: 100%; max-height: 450px; border-radius: 10px; margin: 15px 0; border: 1px solid #eee; }
+        .timer { font-size: 20px; color: #e17055; font-weight: bold; margin-bottom: 10px; }
+        .btn-list { display: flex; flex-direction: column; gap: 10px; max-width: 550px; margin: 0 auto; }
+        button { background: var(--mavi); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        button:hover:not(:disabled) { background: #2e86de; transform: scale(1.02); }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        input[type="text"] { width: 80%; padding: 12px; border: 2px solid var(--mavi); border-radius: 8px; margin-bottom: 10px; font-size: 16px; }
+        .likert-row { text-align: left; background: #fafafa; padding: 15px; border-radius: 10px; margin-bottom: 10px; }
+        .likert-opts { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="step0" class="step active">
+        <img src="kapak.jpg" class="stimulus" onerror="this.style.display='none'">
+        <h2>Bilişsel Beceriler Araştırması</h2>
+        <button onclick="next(1)">Araştırmaya Başla</button>
+    </div>
+
+    <div id="step1" class="step">
+        <h2>Katılım ve Onam Formu</h2>
+        <div class="onam-metni">
+            <p><strong>Bu araştırma, farklı yaş gruplarındaki bireylerin günlük yaşamlarında kullandıkları bilişsel becerilere (dikkat, hafıza, odaklanma, karar verme vb.) yönelik algılarını incelemek amacıyla yürütülmektedir.</strong></p>
+            <p>Araştırma kapsamında sizden, Likert ölçekli sorular ve süre sınırlı görsel sorular içeren bir anketi yanıtlamanız istenmektedir. Görsel sorularda her bir soru belirli bir süre boyunca ekranda kalacak olup, verilen süreye sadık kalarak yanıt vermeniz beklenmektedir.</p>
+            <p>Bu çalışmaya katılım tamamen gönüllülük esasına dayanmaktadır. Ankete katılmamayı tercih edebilir ya da herhangi bir aşamada, herhangi bir gerekçe göstermeksizin çalışmadan ayrılabilirsiniz. Bu durum sizin için hiçbir olumsuz sonuç doğurmayacaktır.</p>
+            <p>Anket kapsamında kimlik bilgisi talep edilmemekte, verdiğiniz yanıtlar anonim olarak toplanmakta ve yalnızca bilimsel araştırma amacıyla kullanılmaktadır. Elde edilen veriler gizlilik ilkelerine uygun şekilde değerlendirilecektir.</p>
+            <p>Bu anket kapsamında doğru ya da yanlış cevap bulunmamaktadır. Sizden beklenen, verilen ifadelere ve görsellere kendi deneyim ve algılarınıza göre yanıt vermenizdir.</p>
+            <p>Aşağıdaki onay ifadesini işaretlemeniz, bu bilgilendirme metnini okuduğunuzu, anladığınızı ve çalışmaya gönüllü olarak katılmayı kabul ettiğinizi göstermektedir.</p>
+        </div>
+        <label style="cursor: pointer; display: block; padding: 10px;">
+            <input type="checkbox" id="onamCheck" onchange="document.getElementById('b1').disabled = !this.checked"> 
+            Okudum, anladım ve çalışmaya gönüllü olarak katılmayı kabul ediyorum.
+        </label><br>
+        <button id="b1" onclick="next(2)" disabled>Devam Et</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h2>Kişisel Bilgiler</h2>
+        <div style="text-align: left; max-width: 400px; margin: 0 auto;">
+            <p>Yaş Aralığınız:</p>
+            <select id="yas" style="width:100%; padding:10px; border-radius: 8px;">
+                <option value="">Seçiniz...</option>
+                <option value="18-24">18-24</option>
+                <option value="25-44">25-44</option>
+                <option value="45-59">45-59</option>
+                <option value="60 ve üzeri">60 ve üzeri</option>
+            </select>
+            <p>Eğitim Düzeyiniz:</p>
+            <select id="egitim" style="width:100%; padding:10px; border-radius: 8px;">
+                <option value="">Seçiniz...</option>
+                <option value="İlkokul">İlkokul</option>
+                <option value="Ortaokul">Ortaokul</option>
+                <option value="Lise">Lise</option>
+                <option value="Lisans">Lisans</option>
+                <option value="Lisansüstü">Lisansüstü</option>
+                <option value="Doktora ve üzeri">Doktora ve üzeri</option>
+            </select>
+        </div><br><br>
+        <button onclick="checkDemographics()">Ankete Geç</button>
+    </div>
+
+    <div id="step3" class="step">
+        <h3>Anket Soruları</h3>
+        <p>Lütfen ifadelerin size ne kadar uygun olduğunu belirtiniz.</p>
+        <div id="likert-area"></div>
+        <button onclick="checkLikert()">Görsel Deneye Geç</button>
+    </div>
+
+    <div id="step4" class="step">
+        <div id="timer-box" class="timer">Kalan Süre: <span id="clock">--</span>s</div>
+        <img id="stimulus-img" src="" class="stimulus">
+        <div id="choice-area" class="btn-list"></div>
+        <div id="text-input-area" style="display:none; margin-top: 20px;">
+            <input type="text" id="user-text-ans" placeholder="Cevabınızı buraya yazınız...">
+            <button onclick="hit(document.getElementById('user-text-ans').value)">Gönder</button>
+        </div>
+    </div>
+
+    <div id="step5" class="step">
+        <img src="tesekkur.jpg" class="stimulus" onerror="this.style.display='none'">
+        <h2>Katılımınız İçin Teşekkürler</h2>
+        <p>Verileriniz başarıyla kaydedilmiştir. Tarayıcıyı kapatabilirsiniz.</p>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbedq0-AaqYxTll6LI9M_luesKk58u7Ix1_FOnqy535O-hzp9nWwSwbn5du07HE8-1_w/exec';
+    
+    const questions = [
+        "Dikkat gerektiren işlerde hata yapma sıklığım düşüktür.",
+        "Günlük hayatımda zihinsel olarak çabuk yorulduğumu hissederim.",
+        "Yeni bir ortama veya duruma uyum sağlamak benim için kolaydır.",
+        "Aynı anda birden fazla düşünceye veya duruma adapte olabilirim.",
+        "Kısıtlı zamanda doğru düşünmek benim için zordur.",
+        "Günlük planlarımı zihnimde kolayca organize ederim.",
+        "Çevresel uyaranlar dikkatimi kolayca böler.",
+        "Karşılaştığım bir probleme farklı çözüm yolları üretebilirim.",
+        "Ani durum değişikliklerini tepkisel olarak yönetebilirim.",
+        "Bir işi bitirsem bile son bir kez kontrol ederim."
+    ];
+    const likertOptions = ["Kesinlikle Katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle Katılıyorum"];
+
+    const tasks = [
+        {img: "67-1.jpg", type: "info", limit: 120}, 
+        {img: "67-2.jpg", type: "info", limit: 120},
+        {img: "67-4.jpg", type: "test", limit: 30, opts: ["Kırmızı Üçgen (sol üst)", "Mavi Üçgen (sol alt)", "Yeşil Üçgen (orta)", "Yeşil Üçgen (sağ üst)", "Kırmızı Üçgen (sağ alt)"]},
+        {img: "67-3.jpg", type: "test", limit: 30, opts: ["Kırmızı Daire (sol üst)", "Kırmızı Kare (üst)", "Kırmızı Kare (alt)", "Kırmızı Üçgen (sağ alt)", "Kırmızı Daire (sağ alt)"]},
+        {img: "67-5.jpg", type: "info", limit: 120},
+        {img: "67-6.jpg", type: "study", limit: 8},
+        {img: "67-7.jpg", type: "test", limit: 30, opts: ["Kırmızı Üçgen (sol üst)", "Kırmızı Üçgen (sol alt)", "Yeşil Üçgen (üst)", "Yeşil Üçgen (alt)", "Mavi Üçgen (sağ üst)"]},
+        {img: "67-8.jpg", type: "info", limit: 120},
+        {img: "67-9.jpg", type: "study", limit: 8},
+        {img: "67-10.jpg", type: "test", limit: 30, opts: ["Limon", "Düğme", "Lolipop", "Elma", "Hiçbiri"]},
+        {img: "67-11.jpg", type: "info", limit: 120},
+        {img: "67-12.jpg", type: "write", limit: 60},
+        {img: "67-13.jpg", type: "write", limit: 60},
+        {img: "67-14.jpg", type: "write", limit: 60}
+    ];
+
+    let current = 0, timer, start;
+    let results = { likert: {}, visual: [] };
+
+    // Likert Kurulum
+    const lArea = document.getElementById('likert-area');
+    questions.forEach((q, i) => {
+        let html = `<div class="likert-row"><p><strong>${i+1}.</strong> ${q}</p><div class="likert-opts">`;
+        likertOptions.forEach((o, v) => html += `<label><input type="radio" name="l${i}" value="${v+1}"> ${o}</label>`);
+        lArea.innerHTML += html + `</div></div>`;
+    });
+
+    function next(s) {
+        document.querySelectorAll('.step').forEach(x => x.classList.remove('active'));
+        document.getElementById('step'+s).classList.add('active');
+        window.scrollTo(0,0);
+        if(s === 4) runVisual();
+    }
+
+    function checkDemographics() {
+        if(!document.getElementById('yas').value || !document.getElementById('egitim').value) return alert("Lütfen tüm alanları doldurun.");
+        next(3);
+    }
+
+    function checkLikert() {
+        for(let i=0; i<10; i++) {
+            let r = document.querySelector(`input[name="l${i}"]:checked`);
+            if(!r) return alert("Lütfen tüm anket sorularını yanıtlayın.");
+            results.likert['l'+(i+1)] = r.value;
+        }
+        next(4);
+    }
+
+    function runVisual() {
+        if(current >= tasks.length) return sendData();
+        const t = tasks[current];
+        document.getElementById('stimulus-img').src = t.img;
+        const choiceArea = document.getElementById('choice-area');
+        const textArea = document.getElementById('text-input-area');
+        
+        choiceArea.innerHTML = "";
+        textArea.style.display = "none";
+        document.getElementById('user-text-ans').value = "";
+
+        if(t.type === 'test') {
+            t.opts.forEach(opt => {
+                let btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.onclick = () => hit(opt);
+                choiceArea.appendChild(btn);
+            });
+        } else if(t.type === 'info') {
+            let btn = document.createElement('button');
+            btn.innerText = "Devam Et";
+            btn.onclick = () => hit("OKUNDU");
+            choiceArea.appendChild(btn);
+        } else if(t.type === 'write') {
+            textArea.style.display = "block";
+        }
+
+        let s = t.limit;
+        document.getElementById('clock').innerText = s;
+        start = performance.now();
+
+        timer = setInterval(() => {
+            s--;
+            document.getElementById('clock').innerText = s;
+            if(s <= 0) {
+                clearInterval(timer);
+                if(t.type === 'study') { current++; runVisual(); }
+                else hit("SÜRE_DOLDU");
+            }
+        }, 1000);
+    }
+
+    function hit(ans) {
+        clearInterval(timer);
+        let rt = (performance.now() - start).toFixed(0);
+        results.visual.push({ q: tasks[current].img, a: ans, t: rt });
+        current++;
+        runVisual();
+    }
+
+    function sendData() {
+        next(5);
+        let fd = new FormData();
+        fd.append('yas', document.getElementById('yas').value);
+        fd.append('egitim', document.getElementById('egitim').value);
+        Object.keys(results.likert).forEach(k => fd.append(k, results.likert[k]));
+        results.visual.forEach((v, i) => {
+            fd.append(`v${i}_ans`, v.a);
+            fd.append(`v${i}_time`, v.t);
+        });
+        fetch(SCRIPT_URL, { method: 'POST', body: fd }).catch(e => console.error("Hata:", e));
+    }
+</script>
+</body>
+</html>
